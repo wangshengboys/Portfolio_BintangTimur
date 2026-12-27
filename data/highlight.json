@@ -1,10 +1,30 @@
 {
   "title": "GNOTA",
   "subtitle": "Gerakan Nasional Orang Tua Asuh",
-  "description_id": "Yayasan Gerakan Nasional Orang Tua Asuh (GNOTA) merupakan organisasi sosial yang bergerak di bidang pendidikan dan kesejahteraan anak, khususnya dalam membantu anak-anak dari keluarga kurang mampu agar tetap memperoleh kesempatan untuk mengenyam pendidikan yang layak.\n\nDalam menjalankan kegiatannya, GNOTA berupaya menjembatani kepedulian para orang tua asuh, donatur, serta berbagai pihak yang ingin berkontribusi dalam mendukung masa depan anak-anak Indonesia melalui berbagai program sosial dan kerja sama mitra.\n\nSelain berfokus pada pemberian bantuan, GNOTA juga mendorong tumbuhnya kesadaran masyarakat mengenai pentingnya peran bersama dalam menciptakan pemerataan akses pendidikan bagi generasi penerus bangsa.",
-  "description_en": "Gerakan Nasional Orang Tua Asuh (GNOTA) is a social foundation dedicated to children's education and welfare, helping underprivileged children gain equal opportunities for quality education.\n\nThrough its programs, GNOTA bridges foster parents, donors, and partners who want to contribute to the future of Indonesian children by reducing economic barriers to schooling.\n\nBeyond providing financial assistance, GNOTA promotes public awareness about the collective role of society in creating equal access to education for a brighter, independent future generation.",
-  "site_url": "https://gnota.or.id",
+  "description_id": "Yayasan Gerakan Nasional Orang Tua Asuh (GNOTA) merupakan organisasi sosial yang bergerak di bidang pendidikan dan kesejahteraan anak, khususnya dalam membantu anak-anak dari keluarga kurang mampu agar tetap mendapatkan kesempatan pendidikan yang layak.\n\nGNOTA berperan sebagai penghubung antara anak-anak yang membutuhkan bantuan dengan para orang tua asuh, donatur, serta pihak-pihak yang memiliki kepedulian terhadap pendidikan. Melalui berbagai program bantuan dan kerja sama, GNOTA berupaya mengurangi hambatan ekonomi dalam memperoleh pendidikan serta mendorong pemerataan kesempatan belajar bagi anak-anak Indonesia.\n\nDengan semangat kepedulian dan gotong royong, GNOTA berkomitmen untuk mendukung terciptanya generasi muda yang lebih berpendidikan dan memiliki kesempatan meraih masa depan yang lebih baik.",
+  "description_en": "The National Foster Parents Movement Foundation (GNOTA) is a social organization focused on education and child welfare, particularly in helping children from underprivileged families gain access to proper education.\n\nGNOTA serves as a bridge between children in need and foster parents, donors, and other parties who are committed to supporting education. Through various assistance programs and collaborations, GNOTA strives to reduce economic barriers to education and promote equal learning opportunities for children across Indonesia.\n\nDriven by the spirit of compassion and mutual cooperation, GNOTA is committed to supporting the development of a better-educated generation and providing children with greater opportunities for a brighter future.",
+  "site_url": "https://www.gn-ota.or.id/",
   "button_label": "Visit Site",
-  "photos": []
+  "photos": [
+    "images/highlight/Screenshot 2026-12-27 123922.webp",
+    "images/highlight/Screenshot 2026-12-27 123912.webp",
+    "images/highlight/Screenshot 2026-12-27 123901.webp",
+    "images/highlight/Screenshot 2026-12-27 123841.webp",
+    "images/highlight/Screenshot 2026-12-27 123817.webp",
+    "images/highlight/Screenshot 2026-12-27 123812.webp",
+    "images/highlight/Screenshot 2026-12-27 123756.webp",
+    "images/highlight/Screenshot 2026-12-27 123744.webp",
+    "images/highlight/Screenshot 2026-12-27 123728.webp",
+    "images/highlight/Screenshot 2026-12-27 123717.webp",
+    "images/highlight/Screenshot 2026-12-27 124622_converted.webp",
+    "images/highlight/Screenshot 2026-12-27 124629_converted.webp",
+    "images/highlight/Screenshot 2026-12-27 124641_converted.webp",
+    "images/highlight/Screenshot 2026-12-27 124649_converted.webp",
+    "images/highlight/Screenshot 2026-12-27 124659_converted.webp",
+    "images/highlight/Screenshot 2026-12-27 124710_converted.webp",
+    "images/highlight/Screenshot 2026-12-27 124718_converted.webp",
+    "images/highlight/Screenshot 2026-12-27 124748_converted.webp",
+    "images/highlight/Screenshot 2026-12-27 124838_converted.webp",
+    "images/highlight/Screenshot 2026-12-27 124947_converted.webp"
+  ]
 }
-
