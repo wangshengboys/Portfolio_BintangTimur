@@ -35,7 +35,7 @@ content:
                 - { value: "2d", label: "2D" }
                 - { value: "3d", label: "3D" }
                 - { value: "uiux", label: "UI/UX" }
-                - { value: "app", label: "APP" }
+                - { value: "app", label: "APP/WEB" }
           - name: thumbnail
             label: Thumbnail (Cover)
             type: image
