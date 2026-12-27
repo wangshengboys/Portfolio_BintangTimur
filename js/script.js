@@ -100,6 +100,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
+    let openSharedLightbox = null;
+
     // --- 6. CMS DINAMIS: PROYEK, FILTER & LIGHTBOX ---
     function initProjectsCMS() {
         const projectGrid = document.querySelector(".project-grid");
@@ -168,7 +170,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
 
-        function openLightbox(project) {
+        function openLightbox(project, startIndex = 0) {
             if (!lightbox || !lightboxContent) return;
 
             const slides = Array.isArray(project.slides) && project.slides.length > 0
@@ -178,7 +180,7 @@ document.addEventListener("DOMContentLoaded", function () {
             activeSlides = slides.filter(Boolean).map(normalizePath);
             if (activeSlides.length === 0) return;
 
-            currentSlideIndex = 0;
+            currentSlideIndex = Math.max(0, Math.min(startIndex, activeSlides.length - 1));
             lightboxContent.innerHTML = "";
 
             const slidesWrapper = document.createElement("div");
@@ -274,6 +276,8 @@ document.addEventListener("DOMContentLoaded", function () {
             });
         });
 
+        openSharedLightbox = openLightbox;
+
         fetch("data/projects.json")
             .then(res => {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -317,7 +321,179 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     }
 
+    // --- 7. CMS DINAMIS: HIGHLIGHT PROJECT (2 KOLOM + 3 KOLOM BRICK BERGULIR) ---
+    function initHighlightCMS() {
+        const highlightPanel = document.querySelector('.project-tab-panel[data-panel="highlight"]');
+        if (!highlightPanel) return;
+
+        function splitAndLimitParagraphs(text, maxWords = 150) {
+            if (!text || typeof text !== "string") return [];
+            const rawParagraphs = text.trim().split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+            const result = [];
+            let remaining = maxWords;
+
+            for (const para of rawParagraphs) {
+                if (remaining <= 0) break;
+                const words = para.split(/\s+/);
+                if (words.length <= remaining) {
+                    result.push(para);
+                    remaining -= words.length;
+                } else {
+                    result.push(words.slice(0, remaining).join(" ") + "...");
+                    remaining = 0;
+                    break;
+                }
+            }
+            return result;
+        }
+
+        function renderHighlight(data) {
+            if (!data) return;
+
+            const isIndonesian =
+                /index-id\.html|project\.html/i.test(window.location.pathname) ||
+                document.querySelector(".project-header h1")?.textContent.trim().toLowerCase() === "proyek";
+
+            const descText = isIndonesian
+                ? (data.description_id || data.description_en || "")
+                : (data.description_en || data.description_id || "");
+
+            const paragraphs = splitAndLimitParagraphs(descText, 150);
+
+            highlightPanel.innerHTML = "";
+
+            const layout = document.createElement("div");
+            layout.className = "highlight-layout";
+
+            // --- KOLOM KIRI: INFO + TOMBOL VISIT SITE ---
+            const infoCol = document.createElement("div");
+            infoCol.className = "highlight-info";
+
+            if (data.title) {
+                const titleEl = document.createElement("h2");
+                titleEl.className = "highlight-title";
+                titleEl.textContent = data.title;
+                infoCol.appendChild(titleEl);
+            }
+
+            if (data.subtitle) {
+                const subtitleEl = document.createElement("h3");
+                subtitleEl.className = "highlight-subtitle";
+                subtitleEl.textContent = data.subtitle;
+                infoCol.appendChild(subtitleEl);
+            }
+
+            if (paragraphs.length > 0) {
+                const descWrap = document.createElement("div");
+                descWrap.className = "highlight-desc";
+                paragraphs.forEach(text => {
+                    const p = document.createElement("p");
+                    p.textContent = text;
+                    descWrap.appendChild(p);
+                });
+                infoCol.appendChild(descWrap);
+            }
+
+            if (data.site_url && data.site_url.trim()) {
+                const btn = document.createElement("a");
+                btn.className = "highlight-btn";
+                btn.href = data.site_url.trim();
+                btn.target = "_blank";
+                btn.rel = "noopener noreferrer";
+                btn.textContent = (data.button_label && data.button_label.trim()) || "Visit Site";
+                infoCol.appendChild(btn);
+            }
+
+            // --- KOLOM KANAN: 3 KOLOM BRICK BERGULIR (NAIK - TURUN - NAIK) ---
+            const bricksWrap = document.createElement("div");
+            bricksWrap.className = "highlight-bricks";
+
+            const rawPhotos = Array.isArray(data.photos)
+                ? data.photos.filter(Boolean).slice(0, 20).map(normalizePath)
+                : [];
+
+            const columns = [[], [], []];
+            if (rawPhotos.length > 0) {
+                rawPhotos.forEach((src, idx) => {
+                    columns[idx % 3].push({ src, originalIndex: idx });
+                });
+                // Pastikan tiap kolom minimal punya 5 item agar loop halus tanpa celah
+                columns.forEach((col, colIdx) => {
+                    if (col.length === 0) {
+                        rawPhotos.forEach((src, idx) => col.push({ src, originalIndex: idx }));
+                    }
+                    const base = [...col];
+                    while (col.length < 5) {
+                        col.push(...base);
+                    }
+                });
+            } else {
+                // Placeholder kotak abu-abu jika belum ada foto yang di-upload di CMS
+                for (let c = 0; c < 3; c++) {
+                    for (let i = 0; i < 6; i++) {
+                        columns[c].push({ src: null, originalIndex: -1 });
+                    }
+                }
+            }
+
+            const colClasses = ["scroll-up", "scroll-down", "scroll-up-slow"];
+
+            columns.forEach((items, colIdx) => {
+                const colEl = document.createElement("div");
+                colEl.className = `brick-col ${colClasses[colIdx]}`;
+
+                const trackEl = document.createElement("div");
+                trackEl.className = "brick-track";
+
+                // Duplikasi 2x untuk infinite scroll mulus tanpa patah
+                const doubled = items.concat(items);
+                doubled.forEach(item => {
+                    const brick = document.createElement("div");
+                    brick.className = "brick-item";
+
+                    if (item.src) {
+                        const img = document.createElement("img");
+                        img.src = item.src;
+                        img.alt = `${data.title || "Highlight"} photo`;
+                        img.loading = "lazy";
+                        img.addEventListener("click", () => {
+                            if (openSharedLightbox) {
+                                openSharedLightbox(
+                                    { title: data.title || "Highlight", slides: rawPhotos },
+                                    item.originalIndex
+                                );
+                            }
+                        });
+                        brick.appendChild(img);
+                    }
+
+                    trackEl.appendChild(brick);
+                });
+
+                colEl.appendChild(trackEl);
+                bricksWrap.appendChild(colEl);
+            });
+
+            layout.appendChild(infoCol);
+            layout.appendChild(bricksWrap);
+            highlightPanel.appendChild(layout);
+        }
+
+        fetch("data/highlight.json")
+            .then(res => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                return res.json();
+            })
+            .then(data => {
+                renderHighlight(data);
+            })
+            .catch(err => {
+                console.error("Gagal memuat data/highlight.json:", err);
+            });
+    }
+
     initProjectTabs();
     initProjectsCMS();
     initToolsCMS();
+    initHighlightCMS();
 });

@@ -11,7 +11,50 @@ media:
     output: images/experience
     extensions: [png, webp, svg, jpg, jpeg]
 
+  - name: highlight
+    label: Foto Highlight Brick Gallery
+    input: images/highlight
+    output: images/highlight
+    extensions: [webp, png, jpg, jpeg, gif]
+
 content:
+  - name: highlight
+    label: Highlight Project
+    type: file
+    path: data/highlight.json
+    fields:
+      - name: title
+        label: Judul Utama
+        type: string
+        required: true
+      - name: subtitle
+        label: Sub Judul
+        type: string
+      - name: description_id
+        label: Deskripsi (Indonesia - Maks 150 Kata)
+        description: Maksimal 150 kata. Gunakan enter 2x untuk membuat paragraf baru.
+        type: text
+      - name: description_en
+        label: Deskripsi (English - Max 150 Words)
+        description: Max 150 words. Use double enter for new paragraphs.
+        type: text
+      - name: site_url
+        label: Link Tombol Visit Site
+        description: Masukkan URL lengkap (contoh https://example.com)
+        type: string
+      - name: button_label
+        label: Teks Tombol
+        type: string
+        default: Visit Site
+      - name: photos
+        label: Foto Brick Gallery (Maks 20 Foto)
+        description: Upload 15-20 foto untuk ditampilkan di 3 kolom bergulir sebelah kanan.
+        type: image
+        options:
+          media: highlight
+          multiple:
+            max: 20
+
   - name: projects
     label: Daftar Proyek
     type: file
