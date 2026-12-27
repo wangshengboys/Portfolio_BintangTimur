@@ -140,15 +140,41 @@
                     <p>I have completed over 100+ projects across various creative and digital development fields. My experience includes 2D Design, 3D Design, UI/UX Design, and Mobile Frontend Design. Each project is crafted with a strong focus on detail, aesthetics, and functionality, while aligning with user needs and modern design trends.</p>
                 </div>
 
-                <div class="filter-menu">
-                    <button type="button" class="filter-btn active" data-filter="all">ALL</button>
-                    <button type="button" class="filter-btn" data-filter="2d">2D</button>
-                    <button type="button" class="filter-btn" data-filter="3d">3D</button>
-                    <button type="button" class="filter-btn" data-filter="uiux">UI/UX</button>
-                    <button type="button" class="filter-btn" data-filter="app">APP/WEB</button>
-                </div>
+                <div class="project-tabs-wrapper">
+                    <div class="project-tabs" role="tablist">
+                        <button type="button" class="project-tab" data-tab="highlight" role="tab" aria-selected="false">
+                            <svg class="tab-icon" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <rect x="2" y="2" width="32" height="14" rx="4.5"></rect>
+                            </svg>
+                            <span>Highlight</span>
+                        </button>
+                        <button type="button" class="project-tab active" data-tab="archive" role="tab" aria-selected="true">
+                            <svg class="tab-icon" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <rect x="1.5" y="2" width="9.5" height="14" rx="3"></rect>
+                                <rect x="13.25" y="2" width="9.5" height="14" rx="3"></rect>
+                                <rect x="25" y="2" width="9.5" height="14" rx="3"></rect>
+                            </svg>
+                            <span>Archive</span>
+                        </button>
+                    </div>
 
-                <div class="project-grid"></div>
+                    <div class="project-glass-panel">
+                        <div class="project-tab-panel" data-panel="highlight" role="tabpanel">
+                        </div>
+
+                        <div class="project-tab-panel active" data-panel="archive" role="tabpanel">
+                            <div class="filter-menu">
+                                <button type="button" class="filter-btn active" data-filter="all">ALL</button>
+                                <button type="button" class="filter-btn" data-filter="2d">2D</button>
+                                <button type="button" class="filter-btn" data-filter="3d">3D</button>
+                                <button type="button" class="filter-btn" data-filter="uiux">UI/UX</button>
+                                <button type="button" class="filter-btn" data-filter="app">APP/WEB</button>
+                            </div>
+
+                            <div class="project-grid"></div>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="tools-section">
                     <h3>Experienced Apps & Tools</h3>

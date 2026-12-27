@@ -77,7 +77,30 @@ document.addEventListener("DOMContentLoaded", function () {
         return src.replace(/^\/+/, "");
     }
 
-    // --- 5. CMS DINAMIS: PROYEK, FILTER & LIGHTBOX ---
+    // --- 5. SUB-TAB PROYEK (HIGHLIGHT & ARCHIVE) ---
+    function initProjectTabs() {
+        const tabs = document.querySelectorAll(".project-tab[data-tab]");
+        const panels = document.querySelectorAll(".project-tab-panel[data-panel]");
+        if (tabs.length === 0 || panels.length === 0) return;
+
+        tabs.forEach(tab => {
+            tab.addEventListener("click", () => {
+                const target = tab.dataset.tab;
+
+                tabs.forEach(t => {
+                    const isActive = t === tab;
+                    t.classList.toggle("active", isActive);
+                    t.setAttribute("aria-selected", String(isActive));
+                });
+
+                panels.forEach(panel => {
+                    panel.classList.toggle("active", panel.dataset.panel === target);
+                });
+            });
+        });
+    }
+
+    // --- 6. CMS DINAMIS: PROYEK, FILTER & LIGHTBOX ---
     function initProjectsCMS() {
         const projectGrid = document.querySelector(".project-grid");
         const filterButtons = document.querySelectorAll(".filter-menu [data-filter]");
@@ -294,6 +317,7 @@ document.addEventListener("DOMContentLoaded", function () {
             });
     }
 
+    initProjectTabs();
     initProjectsCMS();
     initToolsCMS();
 });
