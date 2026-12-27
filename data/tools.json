@@ -1,0 +1,77 @@
+{
+  "tools": [
+    {
+      "name": "Adobe Photoshop",
+      "icon": "images/experience/Group.png"
+    },
+    {
+      "name": "Adobe Illustrator",
+      "icon": "images/experience/Group-1.png"
+    },
+    {
+      "name": "Figma",
+      "icon": "images/experience/image 8.png"
+    },
+    {
+      "name": "Blender",
+      "icon": "images/experience/image 7.png"
+    },
+    {
+      "name": "Unity",
+      "icon": "images/experience/Vector.png"
+    },
+    {
+      "name": "Unreal Engine",
+      "icon": "images/experience/Untitled-1 1.png"
+    },
+    {
+      "name": "Visual Studio Code",
+      "icon": "images/experience/image 5.png"
+    },
+    {
+      "name": "HTML5",
+      "icon": "images/experience/image 13.png"
+    },
+    {
+      "name": "CSS3",
+      "icon": "images/experience/image 14.png"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "images/experience/image 10.png"
+    },
+    {
+      "name": "Python",
+      "icon": "images/experience/image 9.png"
+    },
+    {
+      "name": "Flutter",
+      "icon": "images/experience/image 6.png"
+    },
+    {
+      "name": "Laravel",
+      "icon": "images/experience/image 11.png"
+    },
+    {
+      "name": "PHP",
+      "icon": "images/experience/Untitled-1 2.png"
+    },
+    {
+      "name": "Google Antigravity",
+      "icon": "images/experience/image 12.png"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "images/experience/image 15.png"
+    },
+    {
+      "name": "MySQL",
+      "icon": "images/experience/image 16.png"
+    },
+    {
+      "name": "PostgreSQL",
+      "icon": "images/experience/image 17.png"
+    }
+  ]
+}
+

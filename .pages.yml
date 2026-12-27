@@ -1,0 +1,72 @@
+media:
+  - name: projects
+    label: Gambar Proyek
+    input: images
+    output: images
+    extensions: [webp, png, jpg, jpeg, gif, svg]
+
+  - name: tools
+    label: Ikon Tools & Aplikasi
+    input: images/experience
+    output: images/experience
+    extensions: [png, webp, svg, jpg, jpeg]
+
+content:
+  - name: projects
+    label: Daftar Proyek
+    type: file
+    path: data/projects.json
+    fields:
+      - name: projects
+        label: Proyek
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Nama Proyek
+            type: string
+            required: true
+          - name: category
+            label: Kategori
+            type: select
+            required: true
+            options:
+              values:
+                - { value: "2d", label: "2D" }
+                - { value: "3d", label: "3D" }
+                - { value: "uiux", label: "UI/UX" }
+                - { value: "app", label: "APP" }
+          - name: thumbnail
+            label: Thumbnail (Cover)
+            type: image
+            required: true
+            options:
+              media: projects
+          - name: slides
+            label: Gambar Detail (Slide Lightbox)
+            type: image
+            options:
+              media: projects
+              multiple: true
+
+  - name: tools
+    label: Tools & Aplikasi
+    type: file
+    path: data/tools.json
+    fields:
+      - name: tools
+        label: Daftar Tools & Aplikasi
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nama Aplikasi
+            type: string
+            required: true
+          - name: icon
+            label: Ikon / Logo
+            type: image
+            required: true
+            options:
+              media: tools
+
